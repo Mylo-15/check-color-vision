@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>色觉观察与模拟</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f8;color:#182c43;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+main{width:min(860px,94%);margin:28px auto 40px}
+header{display:flex;gap:18px;align-items:center;margin-bottom:18px}
+.logo{width:42px;height:42px;flex:none;border-radius:50%;background:linear-gradient(90deg,#254578 50%,#edac38 50%);border:6px double white}
+h1,h2,p{margin:0}h1{font-size:clamp(22px,5vw,29px);letter-spacing:.025em}h2{font-size:20px;margin-bottom:8px}
+small,.hint,footer{font-size:14px;color:#455973}
+a{color:#0b508e;text-underline-offset:3px}
+button,.action,select,input,textarea{font:inherit;color:inherit;border:1px solid #bdc9d8;background:white;border-radius:10px;min-height:44px;padding:9px 15px;max-width:100%}
+button,select,.action,input[type=range],label{cursor:pointer}
+.action{text-decoration:none;display:inline-block;color:#164575}
+button:hover:not(:disabled),.action:hover{background:#edf4ff}
+:focus-visible{outline:3px solid #2278c7;outline-offset:3px}
+button:disabled{opacity:.55;cursor:default}
+button.primary,button.primary:hover:not(:disabled),nav button[aria-pressed=true]{background:#163f70;color:white;border-color:#163f70}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:18px 0 10px}
+nav button{font-weight:600;padding:9px 3px}
+section,.note{background:white;border:1px solid #dfe5ed;border-radius:16px;padding:clamp(15px,4vw,28px)}
+.note{background:#fffaf0;border-color:#e7d6ad;font-size:14px;padding:12px 16px;color:#4c3b20}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:16px 0 4px}
+p+p{margin-top:12px}
+[hidden]{display:none!important}
+progress{width:100%;height:11px;accent-color:#17599b}
+#well{margin:10px auto;display:grid;place-items:center;min-height:150px}
+#well img{display:block;width:min(340px,100%);height:auto}
+#entry{min-width:0;flex:1;width:120px}
+#quizform{margin:8px 0}
+#entryline{display:flex;gap:8px}
+#answers{width:100%;resize:vertical;min-height:132px;margin-top:10px;font-size:15px}
+#choices{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px auto}
+#choices button{padding:5px}
+#choices span{display:block;height:clamp(100px,23vw,167px);border-radius:6px;margin-bottom:6px}
+#pairs{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin:18px 0}
+.pair{display:flex;height:clamp(54px,10vw,78px);border-radius:9px;overflow:hidden}
+.pair span{width:50%}.pairname{grid-column:1/-1;font-size:15px}
+.striped .pair span:first-child{background-image:repeating-linear-gradient(135deg,transparent 0 7px,#ffffffcf 7px 10px)}
+#scale{width:100%;padding:0;accent-color:#164575;display:block}
+input[type=checkbox]{vertical-align:middle;min-height:0;width:18px;height:18px;accent-color:#164575}
+details{margin-top:17px}summary{cursor:pointer;font-weight:600}
+footer{margin:18px 0}footer a{display:inline-block;margin:0 9px 5px 0}
+.status{font-weight:600;margin-top:12px}
+#qresult,#readout{white-space:pre-line}
+@media(max-width:540px){nav{grid-template-columns:repeat(2,1fr)}.row button{flex:auto}header{gap:10px}main{margin-top:16px}.logo{width:34px;height:34px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="logo" aria-hidden="true"></div><div><h1>色觉观察与模拟</h1><p class="hint">中文读图笔记 · 辨色练习 · 视觉演示</p></div></header>
+<div class="note">如果颜色突然变淡、视力突然下降或剧烈眼痛，请先去急诊。近期一只眼睛看颜色明显不同或转眼痛，请当天就医。此页只用于科普和记录，不能用于个人诊断、分型或评定轻重。</div>
+<nav aria-label="选择项目">
+<button aria-pressed="true" data-page="plates">红绿读图</button>
+<button aria-pressed="false" data-page="blue">蓝黄与图形</button>
+<button aria-pressed="false" data-page="game">找不同色</button>
+<button aria-pressed="false" data-page="sim">三类模拟</button>
+</nav>
+<noscript>请下载本页并在启用 JavaScript 的浏览器中打开。网页版需要加载外部原图。</noscript>
+<section id="plates">
+<div id="intro">
+<h2>你能读出哪些数字？</h2>
+<p>可搭配你有权使用的石原 38 版图册，或逐张点击外部链接查看参考图。先看 10 张，再按需补充 15 张。页面只做笔记，不按读数打分。</p>
+<p>关闭夜间模式和颜色滤镜，避免屏幕反光。每张看约 3 秒，按第一印象回答。看不到数字、看不清和图片未显示都可以单独记录。</p>
+<div class="row"><button class="primary" id="start">开始读图 · 10 张</button><button id="offline">离线辨色练习</button></div>
+<p class="hint" style="margin-top:12px">仅在你点击外部链接时访问第三方网站。答案在本页处理，刷新后清空。页面不会上传答案。</p>
+</div>
+<div id="reading" hidden>
+<h2 id="counter" aria-live="polite"></h2><progress id="progress" max="10" value="0"></progress>
+<div id="well"></div>
+<p class="hint" id="loading" role="status"></p>
+<form id="quizform">
+<div id="entryline"><input aria-label="看到的数字" id="entry" type="text" inputmode="numeric" placeholder="看到的数字" maxlength="2" autocomplete="off" pattern="[0-9]{1,2}" required><button type="submit" id="send" class="primary">确认</button></div>
+<div class="row" id="ratings"><label><input type="checkbox" id="unclear">不太确定</label><select aria-label="哪一位更清楚" id="clearer"><option value="">清晰度未说明</option><option>左边更清楚</option><option>右边更清楚</option><option>两边同样清楚</option></select></div>
+</form>
+<div class="row"><button id="none">图中没看到数字</button><button id="fuzzy">看不清</button><button id="missing">图片未显示</button><button id="omit">跳过</button></div>
+<div class="row"><button id="prev">上一张</button><button id="retry">本张重填</button><button id="finish">查看记录</button></div>
+</div>
+<div id="result" hidden>
+<h2>本次读图记录</h2><p id="readout" role="status"></p>
+<textarea readonly aria-label="可复制的原版题号及回答" id="answers"></textarea>
+<div class="row"><button id="copy" class="primary">复制记录</button><button id="resume">返回读图</button><button id="extra">加看 15 张</button><button id="reset">清空记录</button></div>
+<p class="hint" id="copymsg">请勿将个人健康记录发到公开平台。</p>
+</div>
+</section>
+<section id="blue" hidden>
+<h2>蓝黄色觉需要单独检查</h2>
+<p>石原数字图不能排除蓝黄色觉异常。若蓝和绿、黄和粉不易区分，可以体验找 C 形缺口方向。儿童或不熟悉数字的人可以试着指认图形。</p>
+<div class="row"><a target="_blank" rel="noreferrer" class="action" href="https://www.colorlitelens.com/color-blind-test.html">蓝黄方向 · C 形缺口 ↗</a><a class="action" target="_blank" rel="noreferrer" href="https://colorlitelens.com/en/color-blindness-test.html">图形和色相排列目录 ↗</a></div>
+<p class="hint" style="margin-top:12px">外部商业网站会自行处理访问数据。目录中找 Tritan (blue)、HRR、Kids – Shapes 或 Farnsworth D-15。优先选择静态项目。网页结果仅供参考，无需购买或提供身份信息。</p>
+<details open><summary>怎么复核结果？</summary><p>若反复有困难，可向眼科或视光门诊咨询标准 HRR 色觉检查，它覆盖红绿和蓝黄。进一步分辨红型和绿型可咨询红绿色觉镜检查。如果从小几乎只能看到明暗，伴明显畏光或视力差，也需要到眼科检查。</p></details>
+</section>
+<section id="game" hidden>
+<h2>哪一块颜色不同？</h2>
+<p>三个色块里有两个相同。选择另一个，分不清也可以直接记录。共 12 题，无需联网。</p>
+<div id="task">
+<p id="trial" class="status" aria-live="polite"></p><progress id="meter" max="12" value="0"></progress>
+<div id="choices"></div><div class="row"><button id="pass">分不清</button><button id="undo">上一题</button></div>
+</div>
+<div id="endgame" hidden><p id="qresult" aria-live="polite"></p><div class="row"><button id="again">重新排列练习</button></div></div>
+<p class="hint" style="margin-top:16px">练习只记录这几组配色的辨认情况。色差、亮度和设备都会影响表现，不能用来分型、打分或测轻重。</p>
+</section>
+<section id="sim" hidden>
+<h2>看看哪些颜色会变得相似</h2>
+<div class="row"><select id="axis" aria-label="模拟类型"><option value="0">绿型 Deutan</option><option value="1">红型 Protan</option><option value="2">蓝黄型 Tritan</option></select>
+<label for="scale">模型强度　<output id="amount">100%</output></label></div>
+<input id="scale" type="range" min="0" max="100" value="100" step="10">
+<div id="pairs" aria-live="polite"></div>
+<label><input type="checkbox" id="hatch"> 给每组左半边加斜纹</label>
+<p class="hint" style="margin-top:12px">每条色带都分成两半。滑块控制 Machado 模型，不代表你的检测结果。模拟只能近似展示配色变化，无法重现个人视觉。</p>
+</section>
+<footer>
+<details><summary>原图、方法与资料</summary>
+<p>读图结束后再查看说明，以免提前看到答案。</p>
+<a href="https://mk.bcgsc.ca/ishihara-tests-for-colour-deficiency/plates.mhtml" target="_blank" rel="noreferrer">校色图版 · M. Krzywinski</a>
+<a href="https://mk.bcgsc.ca/ishihara-tests-for-colour-deficiency/manual.mhtml" target="_blank" rel="noreferrer">石原图说明</a>
+<a href="https://pubmed.ncbi.nlm.nih.gov/33055513/" target="_blank" rel="noreferrer">分型局限</a>
+<a href="https://pubmed.ncbi.nlm.nih.gov/16494609/" target="_blank" rel="noreferrer">HRR 检查</a>
+<a href="https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/color-blindness/types-color-vision-deficiency" target="_blank" rel="noreferrer">美国国家眼科研究所</a>
+<a href="https://doi.org/10.1109/TVCG.2009.113" target="_blank" rel="noreferrer">Machado 等，2009</a></details>
+</footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const tabs=Array.from(document.querySelectorAll('nav button'));
+function tab(id){for(const btn of tabs){const on=btn.dataset.page===id;btn.setAttribute('aria-pressed',String(on));$(btn.dataset.page).hidden=!on}}
+for(const btn of tabs)btn.onclick=()=>tab(btn.dataset.page);
+$('offline').onclick=()=>tab('game');
+const order=[1,4,7,12,15,20,22,23,24,25,2,5,8,9,3,6,10,11,13,14,16,17,18,19,21];
+let size=10,idx=0,log=[],ready=false;
+function show(part){for(const id of ['intro','reading','result'])$(id).hidden=id!==part}
+function enable(ok){ready=ok;for(const id of ['entry','send','none','fuzzy','unclear','clearer'])$(id).disabled=!ok}
+function plate(){
+ const n=order[idx],prev=log[idx]||{};
+ show('reading');enable(false);
+ $('counter').textContent='第 '+(idx+1)+' 张 / '+size;
+ $('progress').max=size;$('progress').value=idx;
+ $('prev').disabled=idx===0;$('entry').value=prev.digit||'';
+ $('unclear').checked=!!prev.unsure;$('clearer').value=prev.note||'';
+ $('loading').textContent='仅在看过图后填写。没有图时请记录图片未显示。';
+ const ref=document.createElement('div');
+ ref.className='status';ref.textContent='石原 38 版 · 原版第 '+n+' 张';
+ const link=document.createElement('a');link.className='action';link.rel='noreferrer';link.target='_blank';
+ link.href='https://mk.bcgsc.ca/ishihara-tests-for-colour-deficiency/img/plates/ishihara-38-test-plates-'+n+'.png';
+ link.textContent='在新标签查看参考图 ↗';
+ $('well').replaceChildren(ref,link);
+ enable(true);
+}
+function record(kind){
+ if(!ready&&!['图片未显示','跳过'].includes(kind))return;
+ const digit=kind==='读数'?$('entry').value.trim():'';
+ if(kind==='读数'&&!/^[0-9]{1,2}$/.test(digit))return;
+ const unsure=!!digit&&$('unclear').checked,note=digit.length===2?$('clearer').value:'';
+ log[idx]={kind,digit,unsure,note};
+ if(idx===0&&(!digit||unsure)){summary();return}
+ if(idx+1<size){idx++;plate()}else summary();
+}
+function summary(){
+ enable(false);show('result');
+ const ok=!!log[0]?.digit&&!log[0].unsure;
+ const tried=log.filter(v=>v&&!['图片未显示','跳过'].includes(v.kind)).length;
+ let msg='已看图作答 '+tried+' / '+size+'。';
+ if(!ok)msg+='示范图尚未确认，先核对加载、屏幕和清晰度，暂不判读。';
+ else msg+='可用下方记录逐项复核。不要用读错数量判断色弱程度。蓝黄色觉需另外检查。';
+ $('readout').textContent=msg;
+ $('answers').value=['石原 38 版屏幕读图（按原版号记录）',...order.slice(0,size).map((n,i)=>{
+ const a=log[i];return '第'+(i+1)+'张（原版'+n+'） '+(!a?'未答':a.digit?(a.unsure?'疑似':'')+a.digit+(a.note?'，'+a.note:''):a.kind)
+ })].join('\n');
+ $('extra').hidden=size!==10||!ok||log.filter(Boolean).length<10;
+ $('copymsg').textContent='记录只在本页保存。请勿把个人记录发到公开平台，复制后注意剪贴板隐私。';
+}
+$('start').onclick=plate;
+$('quizform').onsubmit=e=>{e.preventDefault();record('读数')};
+for(const [id,label] of [['none','看见图但无数字'],['fuzzy','看不清'],['missing','图片未显示'],['omit','跳过']])$(id).onclick=()=>record(label);
+$('retry').onclick=()=>{$('entry').value='';$('unclear').checked=false;$('clearer').value='';$('entry').focus()};
+$('prev').onclick=()=>{if(idx>0){idx--;plate()}};
+$('finish').onclick=summary;
+$('resume').onclick=()=>{if(!log[0]?.digit||log[0]?.unsure)idx=0;plate()};
+$('extra').onclick=()=>{size=25;idx=10;plate()};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('answers').value);$('copymsg').textContent='已复制，请在分享前删除个人信息。'}catch(e){$('answers').select();$('copymsg').textContent='已选中记录，请手动复制。'}};
+$('reset').onclick=()=>{log=[];size=10;idx=0;$('answers').value='';$('entry').value='';$('well').replaceChildren();show('intro')};
+const data=[
+ ['红与绿','D9404F','299C44','C96653','68A14A'],
+ ['紫与蓝','8D4CCC','2075CB','9856CA','4C76CB'],
+ ['蓝与绿','1D83BB','128D89','299DBE','0DA694'],
+ ['黄与粉','F1D682','F7BFC6','F6D999','EDC4C6'],
+ ['棕与绿','916241','477749','9B763C','738940'],
+ ['蓝与黄','2C72BA','F8BF37','3B72CC','DBAE49']
+];
+let rounds=[],choices=[];
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function begin(){
+ choices=[];rounds=shuffle(data.flatMap(([name,a,b,c,d])=>[[a,b],[c,d]].map(pair=>({name,pair:shuffle(pair),at:Math.floor(Math.random()*3)}))));
+ $('task').hidden=false;$('endgame').hidden=true;trial();
+}
+function trial(){
+ const n=choices.length;$('meter').value=n;$('undo').disabled=!n;
+ if(n===rounds.length){
+  $('task').hidden=true;$('endgame').hidden=false;
+  $('qresult').textContent=data.map(([name])=>{
+   let labels=[];rounds.forEach((r,i)=>{if(r.name===name)labels.push(choices[i]<0?'分不清':r.at===choices[i]?'找到':'选到相同块')});
+   return name+'　'+labels.join('、')
+  }).join('\n');return;
+ }
+ $('trial').textContent='第 '+(n+1)+' 题 / 12';$('choices').replaceChildren();
+ for(let k=0;k<3;k++){
+  const b=document.createElement('button'),c=document.createElement('span');
+  c.style.backgroundColor='#'+rounds[n].pair[rounds[n].at===k?1:0];
+  b.append(c,['左','中','右'][k]);b.onclick=()=>{if(n===choices.length){choices.push(k);trial()}};$('choices').appendChild(b)
+ }
+}
+$('pass').onclick=()=>{if(choices.length<12){choices.push(-1);trial()}};
+$('undo').onclick=()=>{choices.pop();trial()};
+$('again').onclick=begin;
+begin();
+// Machado, Oliveira & Fernandes (2009). Deutan, protan and tritan, steps of 0.1.
+/* Coefficients from Colorspacious, colorspacious/cvd.py
+https://github.com/njsmith/colorspacious
+Copyright (C) 2015 Nathaniel Smith
+The MIT License (MIT)
+
+Copyright (c) 2014-2015 Colorspacious developers
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+const matrices=[[1,0,0,0,1,0,0,0,1],[0.866435,0.177704,-0.044139,0.049567,0.939063,0.01137,-0.003453,0.007233,0.99622],[0.760729,0.319078,-0.079807,0.090568,0.889315,0.020117,-0.006027,0.013325,0.992702],[0.675425,0.43385,-0.109275,0.125303,0.847755,0.026942,-0.00795,0.018572,0.989378],[0.605511,0.52856,-0.134071,0.155318,0.812366,0.032316,-0.009376,0.023176,0.9862],[0.547494,0.607765,-0.155259,0.181692,0.781742,0.036566,-0.01041,0.027275,0.983136],[0.498864,0.674741,-0.173604,0.205199,0.754872,0.039929,-0.011131,0.030969,0.980162],[0.457771,0.731899,-0.18967,0.226409,0.731012,0.042579,-0.011595,0.034333,0.977261],[0.422823,0.781057,-0.203881,0.245752,0.709602,0.044646,-0.011843,0.037423,0.974421],[0.392952,0.82361,-0.216562,0.263559,0.69021,0.046232,-0.01191,0.040281,0.97163],[0.367322,0.860646,-0.227968,0.280085,0.672501,0.047413,-0.01182,0.04294,0.968881],[1,0,0,0,1,0,0,0,1],[0.856167,0.182038,-0.038205,0.029342,0.955115,0.015544,-0.00288,-0.001563,1.004443],[0.734766,0.334872,-0.069637,0.05184,0.919198,0.028963,-0.004928,-0.004209,1.009137],[0.630323,0.465641,-0.095964,0.069181,0.890046,0.040773,-0.006308,-0.007724,1.014032],[0.539009,0.579343,-0.118352,0.082546,0.866121,0.051332,-0.007136,-0.011959,1.019095],[0.458064,0.679578,-0.137642,0.092785,0.846313,0.060902,-0.007494,-0.016807,1.024301],[0.38545,0.769005,-0.154455,0.100526,0.829802,0.069673,-0.007442,-0.02219,1.029632],[0.319627,0.849633,-0.169261,0.106241,0.815969,0.07779,-0.007025,-0.028051,1.035076],[0.259411,0.923008,-0.18242,0.110296,0.80434,0.085364,-0.006276,-0.034346,1.040622],[0.203876,0.990338,-0.194214,0.112975,0.794542,0.092483,-0.005222,-0.041043,1.046265],[0.152286,1.052583,-0.204868,0.114503,0.786281,0.099216,-0.003882,-0.048116,1.051998],[1,0,0,0,1,0,0,0,1],[0.92667,0.092514,-0.019184,0.021191,0.964503,0.014306,0.008437,0.054813,0.93675],[0.89572,0.13333,-0.02905,0.029997,0.9454,0.024603,0.013027,0.104707,0.882266],[0.905871,0.127791,-0.033662,0.026856,0.941251,0.031893,0.01341,0.148296,0.838294],[0.948035,0.08949,-0.037526,0.014364,0.946792,0.038844,0.010853,0.193991,0.795156],[1.017277,0.027029,-0.044306,-0.006113,0.958479,0.047634,0.006379,0.248708,0.744913],[1.104996,-0.046633,-0.058363,-0.032137,0.971635,0.060503,0.001336,0.317922,0.680742],[1.193214,-0.109812,-0.083402,-0.058496,0.97941,0.079086,-0.002346,0.403492,0.598854],[1.257728,-0.139648,-0.118081,-0.078003,0.975409,0.102594,-0.003316,0.501214,0.502102],[1.278864,-0.125333,-0.153531,-0.084748,0.957674,0.127074,-0.000989,0.601151,0.399838],[1.255528,-0.076749,-0.178779,-0.078411,0.930809,0.147602,0.004733,0.691367,0.3039]];
+function sim(hex,index){
+ const v=hex.match(/../g).map(h=>parseInt(h,16)/255).map(s=>s<=.04045?s/12.92:((s+.055)/1.055)**2.4);
+ const m=matrices[index];
+ return '#'+[0,3,6].map(i=>{
+  const x=Math.min(1,Math.max(0,v[0]*m[i]+v[1]*m[i+1]+v[2]*m[i+2]));
+  return Math.round(255*(x<=.0031308?12.92*x:1.055*x**(1/2.4)-.055)).toString(16).padStart(2,'0')
+ }).join('');
+}
+function render(){
+ const box=$('pairs'),level=Number($('scale').value),axis=Number($('axis').value);
+ $('amount').textContent=level+'%';box.classList.toggle('striped',$('hatch').checked);box.replaceChildren();
+ for(const s of ['原始配色','模拟配色']){const h=document.createElement('strong');h.textContent=s;box.appendChild(h)}
+ for(const [name,a,b] of data){
+  const head=document.createElement('div');head.className='pairname';head.textContent=name;box.appendChild(head);
+  for(const index of [0,axis*11+level/10]){
+   const bar=document.createElement('div');bar.className='pair';bar.setAttribute('role','img');
+   const colors=[sim(a,index),sim(b,index)];
+   bar.setAttribute('aria-label',name+'，左右色值'+colors.join('、'));
+   for(const c of colors){const el=document.createElement('span');el.style.backgroundColor=c;bar.appendChild(el)}
+   box.appendChild(bar)
+  }
+ }
+}
+$('axis').onchange=render;$('scale').oninput=render;$('hatch').onchange=render;render();
+</script>
+</body>
+</html>
