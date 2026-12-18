@@ -1,4 +1,0 @@
-interface:
-  display_name: "色觉观察与模拟"
-  short_description: "中文分组读图与复盘，记录不确定和漏答，体验三类辨色模拟和离线练习"
-  default_prompt: "请用 $check-color-vision 带我逐组看图，帮我记录哪些图没显示、哪些颜色难以区分。"
